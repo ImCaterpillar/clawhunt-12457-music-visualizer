@@ -1,0 +1,83 @@
+﻿{
+    "title":  "Pulse Canvas 20s Three-Act Music Visualizer",
+    "order_id":  12457,
+    "duration_sec":  20,
+    "bpm":  128,
+    "beat_interval_sec":  0.46875,
+    "beat_count":  42,
+    "canvas":  {
+                   "width":  960,
+                   "height":  540,
+                   "margin_px":  20
+               },
+    "acts":  [
+                 {
+                     "id":  1,
+                     "name":  "ice_blue",
+                     "start":  0,
+                     "end":  8,
+                     "primary_hex":  "#38bdf8",
+                     "accent_hex":  "#7dd3fc",
+                     "camera":  {
+                                    "zoom":  1,
+                                    "rotation_speed":  0.35,
+                                    "shake":  0,
+                                    "particle_pulse_gain":  0.12
+                                },
+                     "arrangement":  "soft kick (0.65) + quarter-note arpeggio"
+                 },
+                 {
+                     "id":  2,
+                     "name":  "magenta",
+                     "start":  8,
+                     "end":  16,
+                     "primary_hex":  "#f43f5e",
+                     "accent_hex":  "#fb7185",
+                     "camera":  {
+                                    "zoom":  1.08,
+                                    "rotation_speed":  0.62,
+                                    "shake":  0.15,
+                                    "particle_pulse_gain":  0.22
+                                },
+                     "arrangement":  "full kick (1.0) + snare noise burst every beat + bass melody"
+                 },
+                 {
+                     "id":  3,
+                     "name":  "amber_gold",
+                     "start":  16,
+                     "end":  20,
+                     "primary_hex":  "#f59e0b",
+                     "accent_hex":  "#fbbf24",
+                     "camera":  {
+                                    "zoom":  0.96,
+                                    "rotation_speed":  0.24,
+                                    "shake":  0,
+                                    "particle_pulse_gain":  0.1
+                                },
+                     "arrangement":  "decaying kick amplitude into outro"
+                 }
+             ],
+    "anchors_sec":  [
+                        0,
+                        1.875,
+                        4,
+                        7.5,
+                        8,
+                        9.375,
+                        11,
+                        12.1875,
+                        14,
+                        15.5,
+                        16,
+                        17,
+                        18,
+                        19,
+                        19.6875,
+                        19.95
+                    ],
+    "presets":  [
+                    "wave",
+                    "mandala",
+                    "hybrid"
+                ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐可视化 · Visual Coding 短片生成工作台 (#12457)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #060912; color: #e2e8f0; }
+  header { padding: 14px 24px 8px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 600; letter-spacing: 0.5px; }
+  .stage-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  canvas#stage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #050811; border: 1px solid #1e293b; border-radius: 10px; }
+  .controls { max-width: 1180px; margin: 14px auto 28px; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+  #timeline-panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 20px; }
+  .panel-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .panel-row label { min-width: 86px; color: #94a3b8; }
+  select, input[type="number"], button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  button { cursor: pointer; }
+  button:hover { background: #334155; }
+  input[type="range"] { flex: 1; min-width: 120px; accent-color: #38bdf8; }
+  .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .actions button { background: #0284c7; border-color: #0284c7; font-weight: 600; padding: 8px 16px; }
+  .meta { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>音乐可视化短片工作台 <small style="color:#64748b;font-size:13px">128 BPM · 20s · 三幕编排</small></h1>
+  <div class="actions">
+    <span data-testid="bpm-readout-header" id="bpm-header">加载音轨中…</span>
+    <button type="button" data-testid="export-webm" id="export-webm">导出 2s WebM</button>
+  </div>
+</header>
+<div class="stage-wrap"><canvas id="stage" width="960" height="540"></canvas></div>
+<div class="controls">
+  <div id="timeline-panel"></div>
+  <div class="meta">画布内部尺寸 960×540（16:9 等比自适应） · 三幕主色：0-8s #38bdf8 / 8-16s #f43f5e / 16-20s #f59e0b</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

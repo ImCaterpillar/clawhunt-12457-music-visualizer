@@ -1,0 +1,212 @@
+[
+  {
+    "id": "V01",
+    "category": "视觉",
+    "assertion": "三幕主色切换鲜明：0~8s 冰蓝、8~16s 品红、16~20s 琥珀金",
+    "threshold": "相邻幕 R/B 通道比变化 > 1.5 倍",
+    "evidence_selector": "window.__viz.paletteAt(t)"
+  },
+  {
+    "id": "V02",
+    "category": "视觉",
+    "assertion": "画面按比例绘制无拉伸黑边，背景填充覆盖完整 960x540 画布",
+    "threshold": "非黑像素占比 > 0.10（实测 > 0.35）",
+    "evidence_selector": "canvas#stage"
+  },
+  {
+    "id": "V03",
+    "category": "视觉",
+    "assertion": "所有环形粒子中心与半径不超出画布 margin=20 安全边距",
+    "threshold": "min(x-r)>=20 且 max(x+r)<=940，y 同理",
+    "evidence_selector": "window.__viz.getState().lastParticles"
+  },
+  {
+    "id": "V04",
+    "category": "视觉",
+    "assertion": "低频鼓点瞬时缩放脉冲明显，鼓点处能量包络高于非鼓点",
+    "threshold": "onset 处 energyAt > 相邻非鼓点 * 1.4",
+    "evidence_selector": "window.__viz.energyAt(t)"
+  },
+  {
+    "id": "V05",
+    "category": "视觉",
+    "assertion": "径向频谱柱数量固定为 64 根且围绕圆心对称排布",
+    "threshold": "bars.length === 64",
+    "evidence_selector": "window.__viz.getState().lastBars"
+  },
+  {
+    "id": "V06",
+    "category": "视觉",
+    "assertion": "环形粒子数量固定为 240 个",
+    "threshold": "particles.length === 240",
+    "evidence_selector": "window.__viz.getState().lastParticles"
+  },
+  {
+    "id": "V07",
+    "category": "视觉",
+    "assertion": "几何曼陀罗包含三层反向旋转花瓣多边形与同心圆环",
+    "threshold": "花瓣数 >= 36 且半径随相位连续变化",
+    "evidence_selector": "canvas#stage"
+  },
+  {
+    "id": "V08",
+    "category": "视觉",
+    "assertion": "发光后处理使用 additive lighter 叠加径向渐变且各幕光晕色温匹配",
+    "threshold": "叠加后像素主色 RGB 比与 palette 一致",
+    "evidence_selector": "window.__viz.paletteAt(t)"
+  },
+  {
+    "id": "V09",
+    "category": "视觉",
+    "assertion": "16 个时间锚点画面均非空且非纯色，细节丰富有视觉层次",
+    "threshold": "非黑占比在 timing_map 区间内且颜色方差 > 20",
+    "evidence_selector": "canvas#stage"
+  },
+  {
+    "id": "V10",
+    "category": "视觉",
+    "assertion": "尾奏 16~20s 琥珀金主色保持至片尾且不过曝成全白",
+    "threshold": "主色 hex === #f59e0b 且平均亮度 < 230",
+    "evidence_selector": "window.__viz.paletteAt(18)"
+  },
+  {
+    "id": "F01",
+    "category": "功能",
+    "assertion": "音轨加载与离线鼓点分析成功并在界面展示 BPM 与节拍数",
+    "threshold": "bpm-readout 包含 128 且节拍数为 42",
+    "evidence_selector": "[data-testid=bpm-readout]"
+  },
+  {
+    "id": "F02",
+    "category": "功能",
+    "assertion": "seek 拖动条与 seek(t) API 同步更新内部时间与画面",
+    "threshold": "|getState().t - t| < 1e-6",
+    "evidence_selector": "[data-testid=seek]"
+  },
+  {
+    "id": "F03",
+    "category": "功能",
+    "assertion": "预设下拉框切换立即生效",
+    "threshold": "选择 mandala 后 preset 等于 mandala",
+    "evidence_selector": "[data-testid=preset]"
+  },
+  {
+    "id": "F04",
+    "category": "功能",
+    "assertion": "关键帧可添加与修改且 phaseScale 限幅在 0.5~2.0 区间",
+    "threshold": "添加后 keyframes.length +1；phaseScale in [0.5,2.0]",
+    "evidence_selector": "[data-testid=add-keyframe]"
+  },
+  {
+    "id": "F05",
+    "category": "功能",
+    "assertion": "参数 JSON 保存到 localStorage 并在修改后恢复一致",
+    "threshold": "load 后 phaseScale 与保存值误差 < 1e-9",
+    "evidence_selector": "[data-testid=save-params]"
+  },
+  {
+    "id": "F06",
+    "category": "功能",
+    "assertion": "load-params 按钮恢复相位参数与曲线状态一致",
+    "threshold": "恢复后 energyAt / phase 与保存时一致",
+    "evidence_selector": "[data-testid=load-params]"
+  },
+  {
+    "id": "F07",
+    "category": "功能",
+    "assertion": "WebM 导出按钮触发浏览器下载且文件名为 visual_*.webm",
+    "threshold": "下载文件名匹配 /^visual_.*\\.webm$/",
+    "evidence_selector": "[data-testid=export-webm]"
+  },
+  {
+    "id": "F08",
+    "category": "功能",
+    "assertion": "导出 WebM 文件为合法 EBML 容器且非空",
+    "threshold": "大小 > 1000 字节且头 4 字节 == 1a45dfa3",
+    "evidence_selector": "[data-testid=export-webm]"
+  },
+  {
+    "id": "F09",
+    "category": "功能",
+    "assertion": "MediaRecorder 不可用时给出明确报错提示而非未捕获异常",
+    "threshold": "onError 回调收到 Error 且 Promise reject",
+    "evidence_selector": "window.__viz.exportWebm"
+  },
+  {
+    "id": "F10",
+    "category": "功能",
+    "assertion": "离线逐帧接口 renderFrameAt(t) 与 seek(t) 渲染结果一致",
+    "threshold": "同一 t 像素 FNV-1a 哈希完全一致",
+    "evidence_selector": "window.__viz.renderFrameAt(t)"
+  },
+  {
+    "id": "Q01",
+    "category": "定量",
+    "assertion": "128 BPM 鼓点检测匹配率不低于 95%",
+    "threshold": "±16.7ms 内匹配比例 >= 0.95（实测 42/42）",
+    "evidence_selector": "node tests/offline_render_test.mjs"
+  },
+  {
+    "id": "Q02",
+    "category": "定量",
+    "assertion": "鼓点时间平均绝对误差不超过一帧 16.7ms",
+    "threshold": "MAE <= 16.7ms（实测 ~1.51ms）",
+    "evidence_selector": "node tests/offline_render_test.mjs"
+  },
+  {
+    "id": "Q03",
+    "category": "定量",
+    "assertion": "拍点间隔与理论 60/128=0.46875s 网格一致",
+    "threshold": "相邻 beat_times 差 === 0.46875",
+    "evidence_selector": "assets/tracks/beats_expected.json"
+  },
+  {
+    "id": "Q04",
+    "category": "定量",
+    "assertion": "合成音轨时长精确为 20.0 秒、44100Hz 单声道 16-bit PCM",
+    "threshold": "帧数 = 882000，nchannels = 1，sampwidth = 2",
+    "evidence_selector": "assets/tracks/beat_128bpm.wav"
+  },
+  {
+    "id": "Q05",
+    "category": "定量",
+    "assertion": "前 60 帧或固定时间点独立重复渲染像素哈希 100% 一致",
+    "threshold": "两次独立渲染哈希一致率 === 1.0",
+    "evidence_selector": "window.__viz.renderFrameAt(t)"
+  },
+  {
+    "id": "Q06",
+    "category": "定量",
+    "assertion": "视觉渲染纯函数不使用 Math.random 或 performance.now",
+    "threshold": "视觉模块源码中匹配数为 0",
+    "evidence_selector": "reference/src/visuals/*.js"
+  },
+  {
+    "id": "Q07",
+    "category": "定量",
+    "assertion": "理论包络 energyAt 与 beats_expected.json 锚点能量一致",
+    "threshold": "锚点 energy 差 < 1e-5",
+    "evidence_selector": "window.__viz.energyAt(t)"
+  },
+  {
+    "id": "Q08",
+    "category": "定量",
+    "assertion": "三幕边界 8.0s 与 16.0s 严格离散切换无过渡模糊",
+    "threshold": "paletteAt(7.999)!==paletteAt(8.0) 且 paletteAt(15.999)!==paletteAt(16.0)",
+    "evidence_selector": "window.__viz.paletteAt(t)"
+  },
+  {
+    "id": "Q09",
+    "category": "定量",
+    "assertion": "粒子安全区 margin=20 约束在 t∈[0,20) 全程成立",
+    "threshold": "抽样 100 个 t 值越界粒子数 = 0",
+    "evidence_selector": "window.__viz.getState().lastParticles"
+  },
+  {
+    "id": "Q10",
+    "category": "定量",
+    "assertion": "构建脚本校验全部 JS 语法通过且 20 个承诺文件齐全",
+    "threshold": "node build.mjs 退出码 0 且缺失文件数 = 0",
+    "evidence_selector": "reference/build.mjs"
+  }
+]

@@ -1,0 +1,32 @@
+CLEAN ENVIRONMENT VERIFICATION - ClawHunt Order #12457
+Directory: D:\Temp\clean_12457 (fresh copy excluding node_modules)
+
+$ python assets/compose_soundtrack.py
+OK wrote D:\Temp\clean_12457\assets\tracks\beat_128bpm.wav (1764000 PCM bytes), beats=42
+exit_code=0
+
+$ node tests/offline_render_test.mjs
+PASS [1] WAV format 20.0s / 44100Hz / mono / 16-bit PCM - 20.0000s
+PASS [2] beats_expected.json 128 BPM / 42 beats
+PASS [3] Kick detection recall >= 95% - 42/42 = 100.00%
+PASS [4] Mean absolute beat error <= 16.7ms - 1.509ms
+PASS [5] Refractory merging: min onset gap >= 0.25s - 0.4688s
+PASS [6] Playwright _vid_pw.py completed and emitted RESULT_JSON
+PASS [7] 16 anchors non-black pixel ratio > 10% - min=1.000
+PASS [8] All 240 particles within margin=20 at all 16 anchors
+PASS [9] 8.0s act2 magenta/red dominance significantly higher than act1 - redRatio 0.1498 -> 0.4114
+PASS [10] Deterministic render: 3 times x 20 runs FNV-1a hash 100% identical
+PASS [11] UI preset/seek/save/load restores phaseScale identically - phaseScale=1.75
+PASS [12] WebM download >1000 bytes with EBML magic 1a45dfa3 - visual_my7dafaf.webm (236835 bytes)
+PASS [13] Zero console.error during entire browser session
+PASS [14] Screenshot saved: evidence/screenshots/act1.png - 536347 bytes
+PASS [15] Screenshot saved: evidence/screenshots/act2.png - 547085 bytes
+PASS [16] Screenshot saved: evidence/screenshots/act3.png - 532019 bytes
+TOTAL PASS: 16/16 checks passed (exit 0)
+exit_code=0
+
+$ node reference/build.mjs
+BUILD OK: 9 JavaScript modules passed node --check
+exit_code=0
+
+SUMMARY: total=2 passed=2 failed=0 exit_code=0

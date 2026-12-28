@@ -1,0 +1,11 @@
+{
+  "name": "music-visualizer-reference-12457",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Music visualizer reference app (Canvas 2D + Web Audio offline analysis + MediaRecorder)",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  }
+}
